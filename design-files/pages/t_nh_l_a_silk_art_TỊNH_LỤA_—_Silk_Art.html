@@ -1,0 +1,1438 @@
+<!DOCTYPE html><html lang="vi" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TỊNH LỤA — Silk Art</title>
+  <link rel="icon" type="image/jpeg" href="../../images/favicon_tinh_lua.jpg">
+  <link rel="apple-touch-icon" href="../../images/favicon_tinh_lua.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'unbleached-silk': '#F3EFEA',
+        'linen-off-white': '#EAE5DF',
+        'ink-charcoal': '#23211F',
+        'stone-gray': '#6E6A65',
+        'warm-sand': '#D8D1C7',
+        'warm-ivory': '#F8F5F1',
+        'charcoal-soft': '#494642',
+        'light-primary': '#23211F',
+        'light-on-primary': '#F3EFEA',
+        'light-secondary': '#6E6A65',
+        'light-on-secondary': '#F8F5F1',
+        'light-surface': '#F3EFEA',
+        'light-on-surface': '#23211F',
+        'light-surface-variant': '#EAE5DF',
+        'light-on-surface-variant': '#494642',
+        'light-outline': '#D8D1C7',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'section-xl': '128px',
+        'page-margin': '64px',
+        'page-margin-mobile': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Crimson Pro"', 'sans-serif'],
+        'body': ['"Crimson Pro"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.015em', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.005em', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0em', fontWeight: '400' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'body-lg': ['19px', { lineHeight: '32px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.14em', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.18em', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'link-hover': '300ms',
+        'image-settle': '500ms',
+      },
+      transitionDelay: {
+        'link-hover': '0ms',
+        'image-settle': '0ms',
+      },
+      transitionTimingFunction: {
+        'link-hover': 'ease-out',
+        'image-settle': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&amp;family=Lato:wght@300;400&amp;family=Noto+Sans+JP:wght@300;400&amp;family=Noto+Sans+SC:wght@300;400&amp;family=Noto+Serif+JP:wght@300;400&amp;family=Noto+Serif+SC:wght@300;400&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .smooth-fixed-band {
+      background-attachment: fixed;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      will-change: transform;
+    }
+    @media (max-width: 1023px) {
+      .smooth-fixed-band {
+        background-attachment: scroll;
+      }
+    }
+    html[lang="ja"] .font-display,
+    html[lang="ja"] .font-headline,
+    html[lang="ja"] .font-title,
+    html[lang="ja"] .font-body {
+      font-family: "Crimson Pro", "Noto Serif JP", serif;
+    }
+    html[lang="ja"] .font-label {
+      font-family: "Lato", "Noto Sans JP", sans-serif;
+    }
+    html[lang="zh"] .font-display,
+    html[lang="zh"] .font-headline,
+    html[lang="zh"] .font-title,
+    html[lang="zh"] .font-body {
+      font-family: "Crimson Pro", "Noto Serif SC", serif;
+    }
+    html[lang="zh"] .font-label {
+      font-family: "Lato", "Noto Sans SC", sans-serif;
+    }
+    .silk-page-bg {
+      background-color: #F3EFEA;
+      background-image: linear-gradient(135deg, #F3EFEA 0%, #F6F2EE 50%, #F8F5F1 100%);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+    @media (max-width: 1023px) {
+      .silk-page-bg {
+        background-attachment: scroll;
+      }
+    }
+    .silk-tab-indicator {
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, width;
+    }
+    .silk-specimen-panel {
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+    }
+    .silk-specimen-panel.is-switching {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(2px);
+    }
+    .silk-portrait-settle {
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms ease;
+    }
+    .silk-portrait-settle.is-switching {
+      opacity: 0.78;
+      transform: scale(1.022);
+    }
+    .silk-nav-link,
+    .silk-cta-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px 11px 18px;
+    }
+    .silk-cta-link::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 2px;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.55;
+      transition: opacity 220ms ease;
+    }
+    .silk-cta-link:hover::after,
+    .silk-cta-link:focus-visible::after {
+      opacity: 0;
+    }
+    .silk-nav-bolt-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .silk-nav-bolt-frame path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      opacity: 0;
+      transition: stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1), opacity 220ms ease;
+    }
+    .silk-nav-link:hover .silk-nav-bolt-frame path,
+    .silk-nav-link:focus-visible .silk-nav-bolt-frame path,
+    .silk-nav-link[aria-current="page"] .silk-nav-bolt-frame path,
+    .silk-nav-link.is-active .silk-nav-bolt-frame path,
+    .silk-cta-link:hover .silk-nav-bolt-frame path,
+    .silk-cta-link:focus-visible .silk-nav-bolt-frame path,
+    .silk-btn-outline:hover .silk-nav-bolt-frame path,
+    .silk-btn-outline:focus-visible .silk-nav-bolt-frame path {
+      stroke-dashoffset: 0;
+      opacity: 0.85;
+      transition: stroke-dashoffset 780ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+    }
+    .silk-btn-outline {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px 15px 28px;
+      border-radius: 9999px;
+      border: 1px solid rgba(251, 249, 246, 0.72);
+      transition: border-color 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+    .silk-btn-outline:hover,
+    .silk-btn-outline:focus-visible {
+      border-color: transparent;
+    }
+
+    /* Mobile Silk Curtain Drawer & Page Top */
+    .mobile-menu-drawer {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 460ms;
+    }
+    .mobile-menu-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+    .mobile-menu-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu-drawer.is-open .mobile-menu-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-menu-drawer.is-open .mobile-menu-item:nth-child(1) { transition-delay: 80ms; }
+    .mobile-menu-drawer.is-open .mobile-menu-item:nth-child(2) { transition-delay: 130ms; }
+    .mobile-menu-drawer.is-open .mobile-menu-item:nth-child(3) { transition-delay: 180ms; }
+    .mobile-menu-drawer.is-open .mobile-menu-item:nth-child(4) { transition-delay: 230ms; }
+    .mobile-menu-drawer.is-open .mobile-menu-item:nth-child(5) { transition-delay: 280ms; }
+    .page-top-btn {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        background-color 240ms ease;
+    }
+    .page-top-btn.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @keyframes silkHeaderDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes silkHeaderDriftReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .silk-header-track-1 {
+      animation: silkHeaderDrift 20s linear infinite;
+      will-change: transform;
+    }
+    .silk-header-track-2 {
+      animation: silkHeaderDrift 14s linear infinite;
+      will-change: transform;
+    }
+    .silk-header-track-3 {
+      animation: silkHeaderDriftReverse 24s linear infinite;
+      will-change: transform;
+    }
+    .hero-wave-track-front {
+      animation: silkHeaderDrift 16s linear infinite;
+      will-change: transform;
+    }
+    .hero-wave-track-back {
+      animation: silkHeaderDrift 11s linear infinite;
+      will-change: transform;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .silk-scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition:
+        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .silk-scroll-reveal.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .silk-scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-unbleached-silk text-ink-charcoal antialiased selection:bg-linen-off-white selection:text-ink-charcoal">
+  <div class="min-h-[1024px] flex flex-col silk-page-bg text-ink-charcoal" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimalist Top Header (Matched Shell) -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-unbleached-silk/92 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin py-gutter-lg flex flex-wrap lg:flex-nowrap items-center justify-between gap-gutter-md">
+        <a href="../tinh-lua-lookbook/TinhLuaLookbook.html" class="inline-flex items-center gap-gutter-md shrink-0 transition-opacity duration-link-hover ease-link-hover hover:opacity-70">
+          <!-- Single-line hand-drawn mark: 3 stacked bolts of silk -->
+          <svg width="36" height="28" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-ink-charcoal shrink-0">
+            <path d="M6 29.5H39.5C42.5 29.5 44 27.8 44 26C44 24.2 42.5 22.5 39.5 22.5H10C7 22.5 5.5 20.8 5.5 19C5.5 17.2 7 15.5 10 15.5H37.5C40.5 15.5 42 13.8 42 12C42 10.2 40.5 8.5 37.5 8.5H12.5C9.5 8.5 8 7.1 8 5.5C8 4 9.5 3 12 3H35" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="inline-flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-widest uppercase text-ink-charcoal">TỊNH LỤA</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm uppercase text-stone-gray">1960 · BẢO LỘC</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex lg:flex-nowrap items-center gap-gutter-md lg:gap-gutter-lg">
+          <nav aria-label="Primary" class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm">
+            <a href="../tinh-lua-heritage/TinhLuaHeritage.html" class="silk-nav-link font-label text-label-sm tracking-wider uppercase text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-85">
+              <span data-design-text-token="label-sm" data-i18n="nav.essence">Di Sản</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a href="#top" aria-current="page" class="silk-nav-link font-label text-label-sm tracking-wider uppercase text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-85">
+              <span data-design-text-token="label-sm" data-i18n="nav.collection">Nghệ Thuật Lụa</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a href="../tinh-lua-creations/TinhLuaCreations.html" class="silk-nav-link font-label text-label-sm tracking-wider uppercase text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-85">
+              <span data-design-text-token="label-sm" data-i18n="nav.creations">Tạo Tác Lụa</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a href="../tinh-lua-craftsmanship/TinhLuaCraftsmanship.html" class="silk-nav-link font-label text-label-sm tracking-wider uppercase text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-85">
+              <span data-design-text-token="label-sm" data-i18n="nav.weaves">Kỹ Nghệ Dệt</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a href="../tinh-lua-house/TinhLuaHouse.html" class="silk-nav-link font-label text-label-sm tracking-wider uppercase text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-85">
+              <span data-design-text-token="label-sm" data-i18n="nav.house">Nhà Lụa</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+          </nav>
+
+          <div role="group" aria-label="Ngôn ngữ / Language / 言語 / 语言" class="inline-flex items-center gap-gutter-sm border-l border-warm-sand pl-gutter-md">
+            <button type="button" data-lang-btn="vi" aria-pressed="true" class="font-label text-label-sm uppercase text-ink-charcoal border-b border-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-70">
+              <span data-design-text-token="label-sm">VI</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity duration-link-hover ease-link-hover hover:opacity-70">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+            <button type="button" data-lang-btn="ja" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity duration-link-hover ease-link-hover hover:opacity-70">
+              <span data-design-text-token="label-sm">JP</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+            <button type="button" data-lang-btn="zh" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity duration-link-hover ease-link-hover hover:opacity-70">
+              <span data-design-text-token="label-sm">ZH</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="mobile-menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Mở menu" class="lg:hidden inline-flex items-center gap-2.5 px-2 py-1.5 -mr-2 text-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-70 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink-charcoal">
+          <span class="font-label text-label-sm tracking-widest uppercase">Menu</span>
+          <span class="inline-flex flex-col justify-center gap-1.5 w-5 h-4" aria-hidden="true">
+            <span class="block w-full h-px bg-ink-charcoal"></span>
+            <span class="block w-3.5 h-px bg-ink-charcoal ml-auto"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Flowing Silk Ribbon Bottom Edge -->
+      <div class="absolute inset-x-0 top-full h-6 sm:h-7 pointer-events-none overflow-hidden" aria-hidden="true">
+        <!-- Main silk header fill + primary edge line -->
+        <div class="w-[200%] h-full silk-header-track-1">
+          <svg viewBox="0 0 2880 28" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-full block">
+            <path d="M 0 0 L 2880 0 L 2880 12 C 2700 22, 2340 4, 2160 13 C 1980 22, 1620 4, 1440 12 C 1260 22, 900 4, 720 13 C 540 22, 180 4, 0 12 Z" fill="rgba(244, 240, 235, 0.92)"></path>
+            <path d="M 0 12 C 180 4, 540 22, 720 13 C 900 4, 1260 22, 1440 12 C 1620 4, 1980 22, 2160 13 C 2340 4, 2700 22, 2880 12" stroke="#CFC4B6" stroke-width="1.05"></path>
+          </svg>
+        </div>
+        <!-- Secondary silk thread drifting gently -->
+        <div class="absolute inset-0 w-[200%] h-full silk-header-track-2">
+          <svg viewBox="0 0 2880 28" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-full block">
+            <path d="M 0 18 C 240 8, 480 26, 720 16 C 960 6, 1200 25, 1440 18 C 1680 8, 1920 26, 2160 16 C 2400 6, 2640 25, 2880 18" stroke="rgba(184, 172, 158, 0.65)" stroke-width="0.95"></path>
+          </svg>
+        </div>
+        <!-- Tertiary fine silk thread counter-drifting -->
+        <div class="absolute inset-0 w-[200%] h-full silk-header-track-3">
+          <svg viewBox="0 0 2880 28" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-full block">
+            <path d="M 0 9 C 220 23, 500 5, 720 19 C 940 27, 1220 6, 1440 9 C 1660 23, 1940 5, 2160 19 C 2380 27, 2660 6, 2880 9" stroke="rgba(184, 172, 158, 0.45)" stroke-width="0.85"></path>
+            <path d="M 0 22 C 260 10, 520 25, 720 12 C 920 1, 1180 24, 1440 22 C 1700 10, 1960 25, 2160 12 C 2360 1, 2620 24, 2880 22" stroke="rgba(184, 172, 158, 0.35)" stroke-width="0.75"></path>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Silk Curtain Menu Drawer -->
+    <div id="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Menu điều hướng" aria-hidden="true" class="mobile-menu-drawer fixed inset-0 z-50 lg:hidden bg-unbleached-silk/95 backdrop-blur-md flex flex-col justify-between">
+      <div class="px-page-margin-mobile py-gutter-lg border-b border-warm-sand flex items-center justify-between">
+        <a href="../tinh-lua-lookbook/TinhLuaLookbook.html" class="inline-flex items-center gap-gutter-md">
+          <svg width="32" height="24" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-ink-charcoal shrink-0">
+            <path d="M6 29.5H39.5C42.5 29.5 44 27.8 44 26C44 24.2 42.5 22.5 39.5 22.5H10C7 22.5 5.5 20.8 5.5 19C5.5 17.2 7 15.5 10 15.5H37.5C40.5 15.5 42 13.8 42 12C42 10.2 40.5 8.5 37.5 8.5H12.5C9.5 8.5 8 7.1 8 5.5C8 4 9.5 3 12 3H35" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-title text-title-lg tracking-widest uppercase text-ink-charcoal">TỊNH LỤA</span>
+        </a>
+        <button id="mobile-menu-close" type="button" aria-label="Đóng menu" class="inline-flex items-center gap-2 px-2 py-1.5 -mr-2 text-ink-charcoal transition-opacity duration-200 hover:opacity-70 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink-charcoal">
+          <span class="font-label text-label-sm tracking-widest uppercase">Đóng</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile Primary" class="flex-1 flex flex-col justify-center px-page-margin-mobile py-6 overflow-y-auto">
+          <a href="../tinh-lua-heritage/TinhLuaHeritage.html" class="mobile-menu-item group flex items-center justify-between py-4 border-b border-warm-sand/70 text-ink-charcoal transition-opacity duration-200 hover:opacity-75">
+            <span class="inline-flex items-baseline gap-4">
+              <span class="font-label text-label-sm text-stone-gray tabular-nums">01</span>
+              <span data-i18n="nav.essence" class="font-headline text-headline-lg-mobile ">Di Sản</span>
+            </span>
+            <span class="font-label text-label-sm text-stone-gray opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+          </a>
+          <a href="#top" aria-current="page" class="mobile-menu-item group flex items-center justify-between py-4 border-b border-warm-sand/70 text-ink-charcoal transition-opacity duration-200 hover:opacity-75">
+            <span class="inline-flex items-baseline gap-4">
+              <span class="font-label text-label-sm text-stone-gray tabular-nums">02</span>
+              <span data-i18n="nav.collection" class="font-headline text-headline-lg-mobile italic">Nghệ Thuật Lụa</span>
+            </span>
+            <svg width="24" height="18" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-ink-charcoal shrink-0"><path d="M6 29.5H39.5C42.5 29.5 44 27.8 44 26C44 24.2 42.5 22.5 39.5 22.5H10C7 22.5 5.5 20.8 5.5 19C5.5 17.2 7 15.5 10 15.5H37.5C40.5 15.5 42 13.8 42 12C42 10.2 40.5 8.5 37.5 8.5H12.5C9.5 8.5 8 7.1 8 5.5C8 4 9.5 3 12 3H35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a href="../tinh-lua-creations/TinhLuaCreations.html" class="mobile-menu-item group flex items-center justify-between py-4 border-b border-warm-sand/70 text-ink-charcoal transition-opacity duration-200 hover:opacity-75">
+            <span class="inline-flex items-baseline gap-4">
+              <span class="font-label text-label-sm text-stone-gray tabular-nums">03</span>
+              <span data-i18n="nav.creations" class="font-headline text-headline-lg-mobile ">Tạo Tác Lụa</span>
+            </span>
+            <span class="font-label text-label-sm text-stone-gray opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+          </a>
+          <a href="../tinh-lua-craftsmanship/TinhLuaCraftsmanship.html" class="mobile-menu-item group flex items-center justify-between py-4 border-b border-warm-sand/70 text-ink-charcoal transition-opacity duration-200 hover:opacity-75">
+            <span class="inline-flex items-baseline gap-4">
+              <span class="font-label text-label-sm text-stone-gray tabular-nums">04</span>
+              <span data-i18n="nav.weaves" class="font-headline text-headline-lg-mobile ">Kỹ Nghệ Dệt</span>
+            </span>
+            <span class="font-label text-label-sm text-stone-gray opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+          </a>
+          <a href="../tinh-lua-house/TinhLuaHouse.html" class="mobile-menu-item group flex items-center justify-between py-4 border-b border-warm-sand/70 text-ink-charcoal transition-opacity duration-200 hover:opacity-75">
+            <span class="inline-flex items-baseline gap-4">
+              <span class="font-label text-label-sm text-stone-gray tabular-nums">05</span>
+              <span data-i18n="nav.house" class="font-headline text-headline-lg-mobile ">Nhà Lụa</span>
+            </span>
+            <span class="font-label text-label-sm text-stone-gray opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+          </a>
+      </nav>
+
+      <div class="px-page-margin-mobile py-6 border-t border-warm-sand flex items-center justify-between gap-4">
+        <div role="group" aria-label="Ngôn ngữ / Language / 言語 / 语言" class="inline-flex items-center gap-gutter-sm">
+          <button type="button" data-lang-btn="vi" aria-pressed="true" class="font-label text-label-sm uppercase text-ink-charcoal border-b border-ink-charcoal transition-opacity hover:opacity-70">VI</button>
+          <span class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="en" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity hover:opacity-70">EN</button>
+          <span class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="ja" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity hover:opacity-70">JP</button>
+          <span class="font-label text-label-sm text-stone-gray" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="zh" aria-pressed="false" class="font-label text-label-sm uppercase text-stone-gray transition-opacity hover:opacity-70">ZH</button>
+        </div>
+        <span class="font-label text-label-sm uppercase text-stone-gray">Bảo Lộc · 1960</span>
+      </div>
+    </div>
+
+    <!-- Compact Page Top Button -->
+    <button id="page-top-btn" type="button" aria-label="Lên đầu trang" class="page-top-btn fixed bottom-5 right-4 lg:bottom-8 lg:right-8 z-40 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-unbleached-silk/90 backdrop-blur-sm border border-warm-sand text-ink-charcoal inline-flex items-center justify-center shadow-sm hover:border-ink-charcoal hover:bg-unbleached-silk focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink-charcoal">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V3M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+
+    <main id="top" class="flex-1 pt-[76px] lg:pt-[84px]">
+
+      <!-- Band 1: Floating Editorial Silk Collage (Inspired by Reference Layout) -->
+      <section aria-label="Silk Art Collage" class="w-full pt-section-sm lg:pt-section-lg pb-gutter-2xl">
+        <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin flex flex-col gap-section-sm">
+
+          <!-- Asymmetric Collage Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Floating Pair (Enlarged, Fresh Bảo Lộc Silk Art) -->
+            <div class="hidden lg:flex lg:col-span-3 flex-col gap-gutter-2xl items-start">
+              <div class="w-48 overflow-hidden bg-linen-off-white">
+                <img src="images/image_1.png" alt="Khăn lụa mỏng Bảo Lộc đón ánh nắng sương sớm cao nguyên" class="w-full h-auto aspect-[3/4] object-cover block">
+              </div>
+              <div class="w-44 self-end overflow-hidden bg-linen-off-white">
+                <img src="images/image_2.png" alt="Con tơ Bảo Lộc ươm mộc bên lá trà xanh và vỏ cây rừng" class="w-full h-auto aspect-[3/4] object-cover block">
+              </div>
+            </div>
+
+            <!-- Center Hero Portrait with Enlarged Overlapping Detail Plate -->
+            <div class="lg:col-span-6 flex justify-center">
+              <div class="relative w-full max-w-md">
+                <div class="w-full overflow-hidden bg-linen-off-white">
+                  <img src="images/image_3.png" alt="Chân dung nghệ thuật với trang phục lụa tơ tằm Bảo Lộc trong không gian đá tự nhiên" class="w-full h-auto aspect-[3/4] object-cover block">
+                </div>
+                <div class="hidden md:block absolute -top-8 -right-12 w-36 overflow-hidden bg-linen-off-white border border-warm-sand">
+                  <img src="images/image_4.png" alt="Cận cảnh nếp rủ mềm mại của lụa tơ tằm Bảo Lộc không tẩy trắng" class="w-full h-auto aspect-[3/4] object-cover block">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Floating Pair (Enlarged, Fresh Bảo Lộc Silk Art) -->
+            <div class="hidden lg:flex lg:col-span-3 flex-col gap-gutter-xl items-end">
+              <div class="w-44 self-start overflow-hidden bg-linen-off-white">
+                <img src="images/image_5.png" alt="Con thoi gỗ và hàng sợi tơ dọc trên khung cửi Bảo Lộc" class="w-full h-auto aspect-[3/4] object-cover block">
+              </div>
+              <div class="w-52 overflow-hidden bg-linen-off-white">
+                <img src="images/image_6.png" alt="Những xấp lụa mộc và lụa nhuộm trà Bảo Lộc xếp lớp tự nhiên" class="w-full h-auto aspect-[3/4] object-cover block">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Centered Concrete Thesis -->
+          <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-sm">
+            <h1 data-design-text-token="display-lg" data-i18n="collage.title" class="font-display text-display-lg-mobile lg:text-display-lg text-ink-charcoal text-balance">
+              Nghệ Thuật Dệt &amp; Rủ Lụa Bảo Lộc
+            </h1>
+            <p data-design-text-token="label-sm" data-i18n="collage.subtitle" class="font-label text-label-sm uppercase text-charcoal-soft tracking-widest text-pretty">
+              SỢI TƠ KHÔNG TẨY · CÁCH DỆT MẬT ĐỘ THƯA · ĐỘ RỦ TỰ NHIÊN
+            </p>
+          </div>
+
+          <!-- 3-Pillar Hairline Takeaway Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-warm-sand">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" data-i18n="pillar1.label" class="font-label text-label-sm uppercase text-charcoal-soft">01 · 12–24 MOMME</span>
+              <p data-design-text-token="body-md" data-i18n="pillar1.desc" class="font-label text-body-md text-ink-charcoal text-pretty">
+                Chỉnh độ dày sợi để quyết định độ xuyên sáng hay đứng phom.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs md:border-l md:border-warm-sand md:pl-gutter-lg">
+              <span data-design-text-token="label-sm" data-i18n="pillar2.label" class="font-label text-label-sm uppercase text-charcoal-soft">02 · 0% TẨY TRẮNG</span>
+              <p data-design-text-token="body-md" data-i18n="pillar2.desc" class="font-label text-body-md text-ink-charcoal text-pretty">
+                Giữ nguyên sắc ngà và độ rỗng tự nhiên của sợi tơ sống.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs md:border-l md:border-warm-sand md:pl-gutter-lg">
+              <span data-design-text-token="label-sm" data-i18n="pillar3.label" class="font-label text-label-sm uppercase text-charcoal-soft">03 · NHUỘM THẢO MỘC</span>
+              <p data-design-text-token="body-md" data-i18n="pillar3.desc" class="font-label text-body-md text-ink-charcoal text-pretty">
+                Lấy màu từ lá trà, vỏ cây để mặt lụa lì mịn, không bóng gắt.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Edge Provenance Row -->
+          <div class="pt-gutter-lg border-t border-warm-sand flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-sm" data-i18n="collage.loc" class="font-label text-label-sm uppercase text-charcoal-soft">B’LAO · LÂM ĐỒNG</span>
+            <span data-design-text-token="label-sm" data-i18n="collage.since" class="font-label text-label-sm uppercase text-charcoal-soft tabular-nums">TỪ NĂM 1960</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Band 2: Full-Bleed Smooth Fixed Background Showcase -->
+      <section class="smooth-fixed-band relative w-full py-section-xl border-y border-warm-sand" style="background-image: url(&#39;images/image_10.png&#39;);">
+        <div class="absolute inset-0 bg-ink-charcoal/45" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-3xl mx-auto px-page-margin-mobile lg:px-page-margin py-section-sm flex flex-col items-center text-center gap-gutter-lg">
+          <h2 data-design-text-token="headline-lg" data-i18n="fixed1.title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-warm-ivory text-balance">
+            Mặc lụa là mặc sự nhẹ và thoáng.
+          </h2>
+          <p data-design-text-token="body-md" data-i18n="fixed1.desc" class="font-label text-body-md text-warm-ivory/90 max-w-prose text-pretty">
+            Sợi tơ Bảo Lộc 18–24 Momme giữ nguyên cấu trúc rỗng tự nhiên của tơ tằm: mát khi trời nắng, ấm khi có gió sương và rủ thẳng theo dáng người mà không dính vào da.
+          </p>
+          <a href="#philosophy" class="mt-gutter-xs silk-btn-outline text-warm-ivory rounded-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-warm-ivory">
+            <span data-design-text-token="label-lg" data-i18n="fixed1.cta" class="font-label text-label-lg uppercase">Xem 3 Kỹ Thuật Tạo Hình</span>
+            <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-warm-ivory"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Band 3: Editorial Silk Technique & Paired Studio Plates -->
+      <section id="philosophy" class="w-full py-section-lg lg:py-section-xl">
+        <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+
+            <!-- Left Column: Concrete Technique & Specs -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg items-start">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-lg" data-i18n="phil.title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal text-balance">
+                  Từ 12.000 sợi tơ đến một nếp rủ
+                </h2>
+                <span data-design-text-token="label-sm" data-i18n="phil.subtitle" class="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">
+                  CÁCH TỊNH LỤA TẠO HÌNH MỘT TẤM LỤA
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-xs">
+                <p data-design-text-token="body-md" data-i18n="phil.p1" class="font-label text-body-md text-ink-charcoal max-w-prose text-pretty">
+                  Lụa mỏng 12–18 Momme được dệt thưa để ánh sáng xuyên qua; lụa dày 22–24 Momme se sợi đôi để tạo độ đứng phom tự nhiên mà không cần lót cứng hay ép keo.
+                </p>
+                <p data-design-text-token="body-md" data-i18n="phil.p2" class="font-label text-body-md text-charcoal-soft max-w-prose text-pretty">
+                  Màu sắc chỉ lấy từ sắc ngà tự nhiên của kén tằm, lá trà xanh Bảo Lộc và vỏ cây rừng — giúp bề mặt lụa lì mịn, không bóng gắt và giữ màu bền qua nhiều năm giặt tay.
+                </p>
+              </div>
+
+              <!-- Hairline Craft Spec Table -->
+              <div class="w-full border-t border-warm-sand pt-gutter-md grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" data-i18n="phil.spec1Label" class="font-label text-label-sm uppercase text-charcoal-soft">Độ Rủ &amp; Phom</span>
+                  <span data-design-text-token="body-md" data-i18n="phil.spec1Val" class="font-label text-body-md text-ink-charcoal">Se sợi đôi, không ép keo</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-l border-warm-sand pl-gutter-md">
+                  <span data-design-text-token="label-sm" data-i18n="phil.spec2Label" class="font-label text-label-sm uppercase text-charcoal-soft">Bề Mặt Vải</span>
+                  <span data-design-text-token="body-md" data-i18n="phil.spec2Val" class="font-label text-body-md text-ink-charcoal">Lì mịn, không tẩy trắng</span>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-tertiary -->
+              <div class="pt-gutter-sm">
+                <a data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" href="../tinh-lua-heritage/TinhLuaHeritage.html" class="silk-cta-link text-ink-charcoal rounded-none transition-opacity duration-link-hover ease-link-hover hover:opacity-85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink-charcoal">
+                  <span data-design-text-token="label-lg" data-i18n="phil.cta" class="font-label text-label-lg uppercase">Tìm Hiểu Di Sản 1960</span>
+                  <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Two Side-by-Side Momme Comparison Plates -->
+            <div class="lg:col-span-6 lg:col-start-7 grid grid-cols-2 gap-gutter-lg items-start">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full overflow-hidden bg-linen-off-white">
+                  <img src="images/image_7.png" alt="Lụa Bảo Lộc mỏng 12–18 Momme dệt thưa xuyên sáng trong nắng sớm" class="w-full h-auto aspect-[3/4] object-cover block">
+                </div>
+                <p data-design-text-token="body-md" data-i18n="phil.caption1" class="font-body italic text-body-md text-charcoal-soft text-pretty">
+                  “12–18 Momme: dệt thưa, nhẹ để ánh nắng xuyên dịu qua từng thớ.”
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-md lg:mt-gutter-2xl">
+                <div class="w-full overflow-hidden bg-linen-off-white">
+                  <img src="images/image_8.png" alt="Lụa Bảo Lộc dày 22 Momme se sợi đôi đứng phom tự nhiên trên phiến đá" class="w-full h-auto aspect-[3/4] object-cover block">
+                </div>
+                <p data-design-text-token="body-md" data-i18n="phil.caption" class="font-body italic text-body-md text-charcoal-soft text-pretty">
+                  “22 Momme: đủ đứng để giữ phom, đủ mềm để rủ theo từng bước chân.”
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Second Smooth Fixed Background Band (Refined Silk Studies Index + Borderless Portrait) -->
+      <section class="smooth-fixed-band relative w-full py-section-lg lg:py-section-xl border-t border-warm-sand" style="background-image: url(&#39;images/image_11.png&#39;);">
+        <div class="absolute inset-0 bg-unbleached-silk/80" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+
+            <!-- Left Column: Sculptural Momme Specimen (Luxury Editorial Redesign) -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-2xl items-start">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" data-i18n="studies.eyebrow" class="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">
+                  BA CHẤT LIỆU CHỦ ĐẠO
+                </span>
+                <h2 data-design-text-token="headline-lg" data-i18n="studies.title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal text-balance">
+                  Ba Độ Dày Của Tơ Bảo Lộc
+                </h2>
+              </div>
+
+              <!-- Horizontal Typographic Weight Selector (18 / 22 / 24 Momme) with Gliding Hairline Indicator -->
+              <div id="weave-tablist" role="tablist" aria-label="Độ dày lụa" class="relative w-full grid grid-cols-3 gap-gutter-lg border-b border-warm-sand">
+                <button type="button" role="tab" aria-selected="true" data-weave-btn="18" class="group pb-gutter-md text-left flex flex-col gap-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-75">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal tabular-nums leading-none">18<span class="font-label text-label-sm uppercase ml-1 tracking-widest">M</span></span>
+                  <span data-design-text-token="label-sm" data-i18n="studies.tab1" class="font-label text-label-sm uppercase text-ink-charcoal tracking-wider">Sương Mai</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-weave-btn="22" class="group pb-gutter-md text-left flex flex-col gap-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-75">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile lg:text-headline-lg text-charcoal-soft tabular-nums leading-none">22<span class="font-label text-label-sm uppercase ml-1 tracking-widest">M</span></span>
+                  <span data-design-text-token="label-sm" data-i18n="studies.tab2" class="font-label text-label-sm uppercase text-charcoal-soft tracking-wider">Đũi Se Tay</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-weave-btn="24" class="group pb-gutter-md text-left flex flex-col gap-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-75">
+                  <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile lg:text-headline-lg text-charcoal-soft tabular-nums leading-none">24<span class="font-label text-label-sm uppercase ml-1 tracking-widest">M</span></span>
+                  <span data-design-text-token="label-sm" data-i18n="studies.tab3" class="font-label text-label-sm uppercase text-charcoal-soft tracking-wider">Lãnh Nguyên</span>
+                </button>
+                <div id="weave-tab-indicator" aria-hidden="true" class="silk-tab-indicator absolute bottom-0 left-0 h-px bg-ink-charcoal"></div>
+              </div>
+
+              <!-- Active Silk Specimen Narrative (Silky Crossfade + Drift) -->
+              <div id="weave-specimen-panel" class="silk-specimen-panel flex flex-col gap-gutter-lg max-w-prose">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 id="weave-specimen-title" data-design-text-token="title-lg" class="font-title text-title-lg text-ink-charcoal">
+                    Lụa Sương Mai — 18 Momme
+                  </h3>
+                  <p id="weave-specimen-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-charcoal-soft text-pretty leading-relaxed">
+                    Dệt mật độ thưa từ sợi tơ tằm đơn mảnh, đủ nhẹ để gió cao nguyên lùa qua từng nếp áo và cho ánh nắng sớm xuyên dịu trên bề mặt vải.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-baseline gap-x-gutter-2xl gap-y-gutter-sm pt-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" data-i18n="studies.meta1Label" class="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">Độ Rủ</span>
+                    <span id="weave-specimen-drape" data-design-text-token="body-md" class="font-label text-body-md text-ink-charcoal">Bay nhẹ, xuyên sáng tự nhiên</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" data-i18n="studies.meta2Label" class="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">Phù Hợp</span>
+                    <span id="weave-specimen-use" data-design-text-token="body-md" class="font-label text-body-md text-ink-charcoal">Áo dài, sơ mi mỏng, khăn choàng</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COMPONENT: button-tertiary -->
+              <div class="pt-gutter-xs">
+                <a data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" href="../tinh-lua-lookbook/TinhLuaLookbook.html" class="silk-cta-link text-ink-charcoal rounded-none transition-opacity duration-link-hover ease-link-hover hover:opacity-85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink-charcoal">
+                  <span data-design-text-token="label-lg" data-i18n="studies.cta" class="font-label text-label-lg uppercase">Xem Bộ Sưu Tập</span>
+                  <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Clean Borderless Editorial Portrait -->
+            <div class="lg:col-span-5 lg:col-start-8">
+              <div class="w-full overflow-hidden bg-linen-off-white">
+                <img id="weave-specimen-portrait" src="images/image_9.png" alt="Dáng lụa tơ tằm Bảo Lộc nguyên bản rủ mềm trong ánh sáng tự nhiên" class="silk-portrait-settle w-full h-auto aspect-[3/4] object-cover block">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Calm Silk House Contact Note & Footer (Matched Shell) -->
+    <footer id="nha-det" class="w-full bg-unbleached-silk/80 border-t border-warm-sand">
+      <div class="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin py-section-lg flex flex-col gap-section-sm">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" data-i18n="house.eyebrow" class="font-label text-label-sm uppercase text-stone-gray">
+              Nhà Lụa Bảo Lộc · Từ 1960
+            </span>
+            <h2 data-design-text-token="headline-lg" data-i18n="house.title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ink-charcoal">
+              Ghé thăm Nhà Lụa.
+            </h2>
+            <p data-design-text-token="body-md" data-i18n="house.desc" class="font-body text-body-md text-stone-gray max-w-prose">
+              Tiếp đón theo lịch hẹn riêng và tư vấn đối tác quốc tế.
+            </p>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" data-i18n="house.addrLabel" class="font-label text-label-sm uppercase text-stone-gray">Địa Chỉ</span>
+              <p data-design-text-token="label-lg" data-i18n="house.address" class="font-label text-label-lg text-ink-charcoal">
+                24 Trần Phú, Bảo Lộc<br>
+                Lâm Đồng, Việt Nam
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-warm-sand/60">
+              <span data-design-text-token="label-sm" data-i18n="house.hoursLabel" class="font-label text-label-sm uppercase text-stone-gray">Giờ Đón Khách</span>
+              <p data-design-text-token="label-lg" data-i18n="house.hours" class="font-label text-label-lg text-ink-charcoal tabular-nums">
+                Thứ 3 – Thứ 7 · 09:30 – 17:30
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-gutter-sm items-start">
+            <span data-design-text-token="label-sm" data-i18n="house.contactLabel" class="font-label text-label-sm uppercase text-stone-gray">
+              Liên Hệ Quốc Tế · Việt · Trung · Nhật · Mỹ
+            </span>
+            <a href="mailto:lienhe@tinhlua1960.vn" class="w-full inline-flex items-center justify-between gap-gutter-md font-label text-label-lg text-ink-charcoal border-b border-warm-sand pb-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-65">
+              <span data-design-text-token="label-sm" data-i18n="house.domEmailLabel" class="font-label text-label-sm uppercase text-stone-gray">Trong Nước</span>
+              <span data-design-text-token="label-lg">lienhe@tinhlua1960.vn</span>
+            </a>
+            <a href="mailto:international@tinhlua1960.vn" class="w-full inline-flex items-center justify-between gap-gutter-md font-label text-label-lg text-ink-charcoal border-b border-warm-sand pb-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-65">
+              <span data-design-text-token="label-sm" data-i18n="house.intlEmailLabel" class="font-label text-label-sm uppercase text-stone-gray">Quốc Tế</span>
+              <span data-design-text-token="label-lg">international@tinhlua1960.vn</span>
+            </a>
+            <a href="tel:+842633861960" class="font-label text-label-lg text-ink-charcoal tabular-nums border-b border-warm-sand pb-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-65">
+              <span data-design-text-token="label-lg">+84 263 386 1960</span>
+            </a>
+            <!-- COMPONENT: button-tertiary -->
+            <a data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" href="../tinh-lua-house/TinhLuaHouse.html#dat-lich" class="mt-gutter-xs silk-cta-link text-ink-charcoal rounded-none transition-opacity duration-link-hover ease-link-hover hover:opacity-85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink-charcoal">
+              <span data-design-text-token="label-lg" data-i18n="house.cta" class="font-label text-label-lg uppercase">Đặt Lịch Ghé Thăm</span>
+              <svg fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="silk-nav-bolt-frame text-ink-charcoal"><path pathLength="100" vector-effect="non-scaling-stroke" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl border-t border-warm-sand flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-md">
+            <svg width="28" height="22" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="text-stone-gray shrink-0">
+              <path d="M6 29.5H39.5C42.5 29.5 44 27.8 44 26C44 24.2 42.5 22.5 39.5 22.5H10C7 22.5 5.5 20.8 5.5 19C5.5 17.2 7 15.5 10 15.5H37.5C40.5 15.5 42 13.8 42 12C42 10.2 40.5 8.5 37.5 8.5H12.5C9.5 8.5 8 7.1 8 5.5C8 4 9.5 3 12 3H35" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="label-sm" data-i18n="footer.brand" class="font-label text-label-sm uppercase text-stone-gray">
+              TỊNH LỤA 1960 — Làng Lụa Bảo Lộc · Lâm Đồng
+            </span>
+          </div>
+          <span data-design-text-token="label-sm" data-i18n="footer.tag" class="font-label text-label-sm text-stone-gray">
+            THỦ PHỦ TƠ LỤA · DỆT THỦ CÔNG · TỪ 1960
+          </span>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var i18n = {
+        vi: {
+          pageTitle: 'TỊNH LỤA 1960 — Nghệ Thuật Dệt & Rủ Lụa Bảo Lộc',
+          'nav.essence': 'Di Sản',
+          'nav.collection': 'Nghệ Thuật Lụa',
+          'nav.creations': 'Tạo Tác Lụa',
+          'nav.weaves': 'Kỹ Nghệ Dệt',
+          'nav.house': 'Nhà Lụa',
+          'collage.title': 'Nghệ Thuật Dệt & Rủ Lụa Bảo Lộc',
+          'collage.subtitle': 'SỢI TƠ KHÔNG TẨY · CÁCH DỆT MẬT ĐỘ THƯA · ĐỘ RỦ TỰ NHIÊN',
+          'pillar1.label': '01 · 12–24 MOMME',
+          'pillar1.desc': 'Chỉnh độ dày sợi để quyết định độ xuyên sáng hay đứng phom.',
+          'pillar2.label': '02 · 0% TẨY TRẮNG',
+          'pillar2.desc': 'Giữ nguyên sắc ngà và độ rỗng tự nhiên của sợi tơ sống.',
+          'pillar3.label': '03 · NHUỘM THẢO MỘC',
+          'pillar3.desc': 'Lấy màu từ lá trà, vỏ cây để mặt lụa lì mịn, không bóng gắt.',
+          'collage.loc': 'B’LAO · LÂM ĐỒNG',
+          'collage.since': 'TỪ NĂM 1960',
+          'fixed1.title': 'Mặc lụa là mặc sự nhẹ và thoáng.',
+          'fixed1.desc': 'Sợi tơ Bảo Lộc 18–24 Momme giữ nguyên cấu trúc rỗng tự nhiên của tơ tằm: mát khi trời nắng, ấm khi có gió sương và rủ thẳng theo dáng người mà không dính vào da.',
+          'fixed1.cta': 'Xem 3 Kỹ Thuật Tạo Hình',
+          'phil.title': 'Từ 12.000 sợi tơ đến một nếp rủ',
+          'phil.subtitle': 'CÁCH TỊNH LỤA TẠO HÌNH MỘT TẤM LỤA',
+          'phil.p1': 'Lụa mỏng 12–18 Momme được dệt thưa để ánh sáng xuyên qua; lụa dày 22–24 Momme se sợi đôi để tạo độ đứng phom tự nhiên mà không cần lót cứng hay ép keo.',
+          'phil.p2': 'Màu sắc chỉ lấy từ sắc ngà tự nhiên của kén tằm, lá trà xanh Bảo Lộc và vỏ cây rừng — giúp bề mặt lụa lì mịn, không bóng gắt và giữ màu bền qua nhiều năm giặt tay.',
+          'phil.spec1Label': 'Độ Rủ & Phom',
+          'phil.spec1Val': 'Se sợi đôi, không ép keo',
+          'phil.spec2Label': 'Bề Mặt Vải',
+          'phil.spec2Val': 'Lì mịn, không tẩy trắng',
+          'phil.cta': 'Tìm Hiểu Di Sản 1960',
+          'phil.caption': '“Lụa dày 22 Momme: đủ đứng để giữ phom, đủ mềm để rủ theo từng bước chân.”',
+          'studies.eyebrow': 'BA CHẤT LIỆU CHỦ ĐẠO',
+          'studies.title': 'Ba Độ Dày Của Tơ Bảo Lộc',
+          'studies.tab1': 'Sương Mai',
+          'studies.tab2': 'Đũi Se Tay',
+          'studies.tab3': 'Lãnh Nguyên',
+          'studies.meta1Label': 'Độ Rủ',
+          'studies.meta2Label': 'Phù Hợp',
+          'studies.cta': 'Xem Bộ Sưu Tập',
+          'house.eyebrow': 'Nhà Lụa Bảo Lộc · Từ 1960',
+          'house.title': 'Ghé thăm Nhà Lụa.',
+          'house.desc': 'Tiếp đón theo lịch hẹn riêng và tư vấn đối tác quốc tế.',
+          'house.addrLabel': 'Địa Chỉ',
+          'house.address': '24 Trần Phú, Bảo Lộc<br>Lâm Đồng, Việt Nam',
+          'house.hoursLabel': 'Giờ Đón Khách',
+          'house.hours': 'Thứ 3 – Thứ 7 · 09:30 – 17:30',
+          'house.contactLabel': 'Liên Hệ Quốc Tế · Việt · Trung · Nhật · Mỹ',
+          'house.domEmailLabel': 'Trong Nước',
+          'house.intlEmailLabel': 'Quốc Tế',
+          'house.cta': 'Đặt Lịch Ghé Thăm',
+          'footer.brand': 'TỊNH LỤA 1960 — Làng Lụa Bảo Lộc · Lâm Đồng',
+          'footer.tag': 'THỦ PHỦ TƠ LỤA · DỆT THỦ CÔNG · TỪ 1960'
+        },
+        en: {
+          pageTitle: 'TỊNH LỤA 1960 — The Craft of Weaving & Draping Bảo Lộc Silk',
+          'nav.essence': 'Heritage',
+          'nav.collection': 'Silk Studies',
+          'nav.creations': 'Creations',
+          'nav.weaves': 'Craftsmanship',
+          'nav.house': 'The House',
+          'collage.title': 'Weaving & Draping Bảo Lộc Silk',
+          'collage.subtitle': 'UNBLEACHED YARN · OPEN-DENSITY WEAVE · NATURAL DRAPE',
+          'pillar1.label': '01 · 12–24 MOMME',
+          'pillar1.desc': 'Thread weight tuned for sheer light or self-supporting drape.',
+          'pillar2.label': '02 · 0% BLEACHING',
+          'pillar2.desc': 'Preserves natural ivory tone and the hollow core of raw silk.',
+          'pillar3.label': '03 · BOTANICAL DYES',
+          'pillar3.desc': 'Tea leaves and bark create a matte finish without harsh sheen.',
+          'collage.loc': 'B’LAO · LÂM ĐỒNG',
+          'collage.since': 'SINCE 1960',
+          'fixed1.title': 'Wearing silk means wearing lightness and air.',
+          'fixed1.desc': '18–24 Momme Bảo Lộc silk keeps the natural hollow structure of the fiber: cool in midday sun, warm in highland mist, and fluid without clinging to skin.',
+          'fixed1.cta': 'See the 3 Techniques',
+          'phil.title': 'From 12,000 threads to a single drape',
+          'phil.subtitle': 'HOW TỊNH LỤA SHAPES EVERY BOLT',
+          'phil.p1': 'Light 12–18 Momme silk is woven with open spacing so daylight passes through; 22–24 Momme silk uses double-twisted yarns to hold clean structure without interlining or glue.',
+          'phil.p2': 'Color comes strictly from raw cocoon ivory, Bảo Lộc green tea leaves, and forest bark—giving a soft matte handfeel that resists glare and ages gracefully through hand-washing.',
+          'phil.spec1Label': 'Drape & Structure',
+          'phil.spec1Val': 'Double-twisted, no interlining',
+          'phil.spec2Label': 'Surface Finish',
+          'phil.spec2Val': 'Matte handfeel, unbleached',
+          'phil.cta': 'Explore 1960 Heritage',
+          'phil.caption': '“22 Momme silk: structured enough to hold a line, soft enough to move with every step.”',
+          'studies.eyebrow': 'THREE CORE WEAVES',
+          'studies.title': 'Three Weights of Bảo Lộc Silk',
+          'studies.tab1': 'Sương Mai',
+          'studies.tab2': 'Hand-Spun Đũi',
+          'studies.tab3': 'Raw Lãnh',
+          'studies.meta1Label': 'Drape',
+          'studies.meta2Label': 'Suited For',
+          'studies.cta': 'View the Lookbook',
+          'house.eyebrow': 'The Silk House · Since 1960',
+          'house.title': 'Visit the Silk House.',
+          'house.desc': 'Private appointments and international trade inquiries.',
+          'house.addrLabel': 'Address',
+          'house.address': '24 Trần Phú, Bảo Lộc<br>Lâm Đồng, Vietnam',
+          'house.hoursLabel': 'Visiting Hours',
+          'house.hours': 'Tue – Sat · 09:30 – 17:30',
+          'house.contactLabel': 'International Desk · VN · CN · JP · US',
+          'house.domEmailLabel': 'Domestic',
+          'house.intlEmailLabel': 'International',
+          'house.cta': 'Book a Visit',
+          'footer.brand': 'TỊNH LỤA 1960 — Bảo Lộc Silk Village · Lâm Đồng',
+          'footer.tag': 'HIGHLAND SILK CAPITAL · HAND-LOOMED · EST. 1960'
+        },
+        ja: {
+          pageTitle: 'TỊNH LỤA 1960 — 保禄絹の織りとドレープの技術',
+          'nav.essence': '伝統',
+          'nav.collection': '絹の美学',
+          'nav.creations': '絹の創作',
+          'nav.weaves': '手仕事',
+          'nav.house': '織元',
+          'collage.title': '保禄絹の織りとドレープの技術',
+          'collage.subtitle': '無漂白生糸 · 粗密の織り分け · 自然な落ち感',
+          'pillar1.label': '01 · 12–24 匁',
+          'pillar1.desc': '糸の太さと密度を調整し、透け感と張りを織り分けます。',
+          'pillar2.label': '02 · 無漂白',
+          'pillar2.desc': '生糸本来の生成り色と中空構造をそのまま残します。',
+          'pillar3.label': '03 · 草木染め',
+          'pillar3.desc': '茶葉や樹皮で染め、光沢を抑えたマットな質感に仕上げます。',
+          'collage.loc': 'B’LAO · LÂM ĐỒNG',
+          'collage.since': '1960年創業',
+          'fixed1.title': '絹を纏うことは、軽さと通気性を纏うこと。',
+          'fixed1.desc': '18〜24匁の保禄絹は生糸特有の中空構造を保ち、日差しには涼しく朝霧には暖かく、肌に張り付かずまっすぐ落ちます。',
+          'fixed1.cta': '3つの織り技術を見る',
+          'phil.title': '12,000本の糸から生まれる一つのドレープ',
+          'phil.subtitle': '一反の絹を仕立てる具体的な基準',
+          'phil.p1': '12〜18匁の薄地は光を通すように粗く織り、22〜24匁の厚地は双糸に撚ることで芯地や接着剤を使わず自然な立体感を保ちます。',
+          'phil.p2': '色は繭の生成り、保禄の緑茶葉、樹皮のみから引き出し、ぎらつきのない落ち着いた風合いと手洗いに耐える堅牢さを両立します。',
+          'phil.spec1Label': '落ち感とフォルム',
+          'phil.spec1Val': '双糸撚り・芯地不使用',
+          'phil.spec2Label': '表面の質感',
+          'phil.spec2Val': '無漂白・マット仕上げ',
+          'phil.cta': '1960年の伝統を知る',
+          'phil.caption': '「22匁の絹：形を保つ張りがありながら、歩みに合わせて柔らかに揺れる。」',
+          'studies.eyebrow': '3つの代表的な織り',
+          'studies.title': '保禄絹、三つの厚み',
+          'studies.tab1': '朝霧シルク',
+          'studies.tab2': '手紡ぎ紬',
+          'studies.tab3': '原色繻子',
+          'studies.meta1Label': '落ち感',
+          'studies.meta2Label': '用途',
+          'studies.cta': 'ルックブックを見る',
+          'house.eyebrow': 'バオロク絹の家 · 1960年創業',
+          'house.title': 'バオロク絹の家へ。',
+          'house.desc': '完全予約制でのご試着および海外パートナー様のご商談を承ります。',
+          'house.addrLabel': '所在地',
+          'house.address': '24 Trần Phú, Bảo Lộc<br>Lâm Đồng, Vietnam',
+          'house.hoursLabel': '開館時間',
+          'house.hours': '火 – 土 · 09:30 – 17:30',
+          'house.contactLabel': '国際コンシェルジュ · 越・中・日・米',
+          'house.domEmailLabel': 'ベトナム国内',
+          'house.intlEmailLabel': '海外窓口',
+          'house.cta': '来訪を予約する',
+          'footer.brand': 'TỊNH LỤA 1960 — 保禄絹織りの里 · ラムドン省',
+          'footer.tag': '高原の絹都 · 手織り · 1960年創業'
+        },
+        zh: {
+          pageTitle: 'TỊNH LỤA 1960 — 保禄丝绸的织造与垂坠工艺',
+          'nav.essence': '传承',
+          'nav.collection': '丝韵',
+          'nav.creations': '丝韵之作',
+          'nav.weaves': '匠心',
+          'nav.house': '织坊',
+          'collage.title': '保禄丝绸的织造与垂坠工艺',
+          'collage.subtitle': '未漂白生丝 · 疏密织法 · 自然垂坠',
+          'pillar1.label': '01 · 12–24 姆米',
+          'pillar1.desc': '调节纱线粗细与密度，精准掌控透光或挺括轮廓。',
+          'pillar2.label': '02 · 零化学漂白',
+          'pillar2.desc': '保留蚕茧天然象牙色与生丝中空透气结构。',
+          'pillar3.label': '03 · 草木染色',
+          'pillar3.desc': '取色于茶叶与树皮，绸面温润哑光，不刺眼反光。',
+          'collage.loc': 'B’LAO · LÂM ĐỒNG',
+          'collage.since': '始于 1960',
+          'fixed1.title': '穿真丝，穿的是轻盈与透气。',
+          'fixed1.desc': '18–24 姆米保禄真丝保留蚕丝天然中空纤维：烈日下凉爽，山风中保暖，顺身垂落而不贴肤。',
+          'fixed1.cta': '查看 3 项织造工艺',
+          'phil.title': '从一万两千根丝线到一道垂褶',
+          'phil.subtitle': 'TỊNH LỤA 塑造一匹真丝的具体法则',
+          'phil.p1': '12–18 姆米薄绸采用疏朗织法让日光穿透；22–24 姆米厚绸以双股捻线织就，无需衬布或粘合衬即可自然挺括。',
+          'phil.p2': '色彩仅取自蚕茧原色、保禄绿茶叶与林间树皮，使绸面柔和哑光，耐多年手洗而不易褪色。',
+          'phil.spec1Label': '垂坠与版型',
+          'phil.spec1Val': '双股捻线，无粘合衬',
+          'phil.spec2Label': '绸面质感',
+          'phil.spec2Val': '未漂白，柔和哑光',
+          'phil.cta': '溯源 1960 传承',
+          'phil.caption': '“22 姆米真丝：足够挺括以立住轮廓，又足够柔软随步履垂坠。”',
+          'studies.eyebrow': '三种核心面料',
+          'studies.title': '保禄真丝的三种克重',
+          'studies.tab1': '晨露真丝',
+          'studies.tab2': '手纺粗丝',
+          'studies.tab3': '原色重缎',
+          'studies.meta1Label': '垂坠感',
+          'studies.meta2Label': '适用',
+          'studies.cta': '品鉴画册',
+          'house.eyebrow': '保禄丝绸工坊 · 始于 1960',
+          'house.title': '探访保禄丝馆。',
+          'house.desc': '依约接待私人试绸与国际商业洽谈。',
+          'house.addrLabel': '地址',
+          'house.address': '24 Trần Phú, Bảo Lộc<br>Lâm Đồng, Vietnam',
+          'house.hoursLabel': '接待时间',
+          'house.hours': '周二 – 周六 · 09:30 – 17:30',
+          'house.contactLabel': '国际礼宾专线 · 越 · 中 · 日 · 美',
+          'house.domEmailLabel': '越南境内',
+          'house.intlEmailLabel': '国际专线',
+          'house.cta': '预约到访',
+          'footer.brand': 'TỊNH LỤA 1960 — 保禄丝绸村 · 林同省',
+          'footer.tag': '高原丝绸之都 · 手工织造 · 始于1960'
+        }
+      };
+
+      var activeLang = 'vi';
+      var activeWeave = '18';
+
+      var weavesData = {
+        vi: {
+          '18': {
+            title: 'Lụa Sương Mai — 18 Momme',
+            desc: 'Dệt mật độ thưa từ sợi tơ tằm đơn mảnh, đủ nhẹ để gió cao nguyên lùa qua từng nếp áo và cho ánh nắng sớm xuyên dịu trên bề mặt vải.',
+            drape: 'Bay nhẹ, xuyên sáng tự nhiên',
+            use: 'Áo dài, sơ mi mỏng, khăn choàng'
+          },
+          '22': {
+            title: 'Lụa Đũi Se Tay — 22 Momme',
+            desc: 'Sợi tơ se đôi giữ lại độ xốp và gân tơ tự nhiên, giúp trang phục đứng phom thanh thoát mà không cần lót cứng hay ép keo.',
+            drape: 'Xốp thoáng, đứng phom tự nhiên',
+            use: 'Áo khoác nhẹ, đầm suông, quần lụa'
+          },
+          '24': {
+            title: 'Lụa Lãnh Nguyên Bản — 24 Momme',
+            desc: 'Dệt mật độ cao với bề mặt lì mịn, tạo độ nặng vừa đủ để vạt áo rủ thẳng và chuyển động đằm thắm theo từng bước chân.',
+            drape: 'Dày dặn, rủ đằm theo bước chân',
+            use: 'Áo choàng dài, lễ phục tối giản'
+          }
+        },
+        en: {
+          '18': {
+            title: 'Sương Mai Silk — 18 Momme',
+            desc: 'Woven with open spacing from single-filament mulberry yarn, light enough for highland air to pass through while softening morning daylight.',
+            drape: 'Sheer, airy, soft daylight glow',
+            use: 'Áo dài, sheer shirts, wraps'
+          },
+          '22': {
+            title: 'Hand-Spun Đũi — 22 Momme',
+            desc: 'Double-twisted raw yarns preserve natural slub and breathability, holding crisp architectural lines without interlining or glue.',
+            drape: 'Crisp, breathable, self-supporting',
+            use: 'Light coats, shift dresses, trousers'
+          },
+          '24': {
+            title: 'Raw Lãnh Silk — 24 Momme',
+            desc: 'High-density matte weave with quiet heft, falling straight from the shoulder and moving with grounded grace.',
+            drape: 'Dense handfeel, fluid grounded drape',
+            use: 'Long robes, minimalist occasionwear'
+          }
+        },
+        ja: {
+          '18': {
+            title: '朝霧シルク — 18匁',
+            desc: '単糸の生糸を粗めに織り上げ、高原の風を通す軽やかさと、朝の光をやわらかく透かす表情を備えています。',
+            drape: '軽やかで自然な透け感',
+            use: 'アオザイ、薄手シャツ、ストール'
+          },
+          '22': {
+            title: '手紡ぎ紬 — 22匁',
+            desc: '双糸に撚った糸が自然な節と通気性を保ち、芯地や接着剤を使わずとも美しい立体感を維持します。',
+            drape: '通気性と芯のある張り',
+            use: 'ライトコート、ワンピース、パンツ'
+          },
+          '24': {
+            title: '原色繻子 — 24匁',
+            desc: '高密度でマットな織り上がり。ほどよい重みがあり、歩みに合わせてまっすぐ静かに揺れ落ちます。',
+            drape: '重厚で落ち着いた落ち感',
+            use: 'ロングローブ、フォーマルウェア'
+          }
+        },
+        zh: {
+          '18': {
+            title: '晨露真丝 — 18 姆米',
+            desc: '采用单股细丝疏朗织就，轻盈得让山风穿透衣褶，晨光亦能柔和地漫过绸面。',
+            drape: '轻薄透气，日光微透',
+            use: '奥黛、薄衬衫、披肩'
+          },
+          '22': {
+            title: '手纺粗丝 — 22 姆米',
+            desc: '双股捻线保留天然丝结与呼吸感，无需衬布或粘合衬即可自然立住廓形。',
+            drape: '疏朗透气，自然挺括',
+            use: '轻外套、直筒连衣裙、阔腿裤'
+          },
+          '24': {
+            title: '原色重缎 — 24 姆米',
+            desc: '高密哑光织法带来恰到好处的分量感，衣摆顺肩线直落，随步履沉稳垂坠。',
+            drape: '厚实温润，沉稳垂坠',
+            use: '长袍、极简礼服'
+          }
+        }
+      };
+
+      var weaveSwitchTimer = null;
+
+      function positionWeaveIndicator() {
+        var indicator = document.getElementById('weave-tab-indicator');
+        var activeBtn = document.querySelector('[data-weave-btn="' + activeWeave + '"]');
+        if (indicator && activeBtn) {
+          indicator.style.width = activeBtn.offsetWidth + 'px';
+          indicator.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+        }
+      }
+
+      function applyWeaveContent() {
+        var langPack = weavesData[activeLang] || weavesData.vi;
+        var data = langPack[activeWeave] || langPack['18'];
+        var titleEl = document.getElementById('weave-specimen-title');
+        var descEl = document.getElementById('weave-specimen-desc');
+        var drapeEl = document.getElementById('weave-specimen-drape');
+        var useEl = document.getElementById('weave-specimen-use');
+        if (titleEl) titleEl.textContent = data.title;
+        if (descEl) descEl.textContent = data.desc;
+        if (drapeEl) drapeEl.textContent = data.drape;
+        if (useEl) useEl.textContent = data.use;
+      }
+
+      function renderWeave(animate) {
+        document.querySelectorAll('[data-weave-btn]').forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-weave-btn') === activeWeave;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.className = 'group pb-gutter-md text-left flex flex-col gap-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-75';
+          var spans = btn.querySelectorAll('span[data-design-text-token]');
+          if (spans[0]) {
+            spans[0].className = 'font-display text-headline-lg-mobile lg:text-headline-lg tabular-nums leading-none transition-colors duration-link-hover ' + (isSelected ? 'text-ink-charcoal' : 'text-charcoal-soft');
+          }
+          if (spans[1]) {
+            spans[1].className = 'font-label text-label-sm uppercase tracking-wider transition-colors duration-link-hover ' + (isSelected ? 'text-ink-charcoal' : 'text-charcoal-soft');
+          }
+        });
+
+        positionWeaveIndicator();
+
+        var panel = document.getElementById('weave-specimen-panel');
+        var portrait = document.getElementById('weave-specimen-portrait');
+        if (animate && panel) {
+          if (weaveSwitchTimer) clearTimeout(weaveSwitchTimer);
+          panel.classList.add('is-switching');
+          if (portrait) portrait.classList.add('is-switching');
+          weaveSwitchTimer = setTimeout(function () {
+            applyWeaveContent();
+            requestAnimationFrame(function () {
+              panel.classList.remove('is-switching');
+              if (portrait) portrait.classList.remove('is-switching');
+            });
+          }, 220);
+        } else {
+          applyWeaveContent();
+        }
+      }
+
+      function setLanguage(lang) {
+        if (!i18n[lang]) return;
+        activeLang = lang;
+        document.documentElement.lang = lang;
+        document.title = i18n[lang].pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          var val = i18n[lang][key];
+          if (val !== undefined) {
+            if (key === 'house.address') {
+              el.innerHTML = val;
+            } else {
+              el.textContent = val;
+            }
+          }
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          var isActive = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          btn.className = isActive
+            ? 'font-label text-label-sm uppercase text-ink-charcoal border-b border-ink-charcoal transition-opacity duration-link-hover ease-link-hover hover:opacity-70'
+            : 'font-label text-label-sm uppercase text-stone-gray transition-opacity duration-link-hover ease-link-hover hover:opacity-70';
+        });
+
+        renderWeave(false);
+
+        if (typeof updateSilkBolts === 'function') {
+          requestAnimationFrame(updateSilkBolts);
+        }
+      }
+
+      function updateSilkBolts() {
+        document.querySelectorAll('.silk-nav-link, .silk-cta-link, .silk-btn-outline').forEach(function (link) {
+          var svg = link.querySelector('.silk-nav-bolt-frame');
+          var path = svg && svg.querySelector('path');
+          if (!svg || !path) return;
+          var rect = link.getBoundingClientRect();
+          var w = Math.max(48, Math.round(rect.width));
+          var h = Math.max(30, Math.round(rect.height));
+          var yBottom = h - 2;
+          var yInner = h - 5.5;
+          var yTop = 2;
+          var isBtn = link.classList.contains('silk-btn-solid') || link.classList.contains('silk-btn-outline');
+          var d;
+          if (isBtn) {
+            var rOuter = (yBottom - yTop) / 2;
+            var rInner = (yInner - yTop) / 2;
+            var xLeft = Math.round(rOuter) + 2;
+            var xRight = w - xLeft;
+            d = [
+              'M', xLeft, yBottom,
+              'H', xRight,
+              'A', rOuter, rOuter, 0, 0, 0, xRight, yTop,
+              'H', xLeft,
+              'A', rInner, rInner, 0, 0, 0, xLeft, yInner,
+              'H', (w - xLeft - 4)
+            ].join(' ');
+          } else {
+            var xL = 10;
+            var xR = w - 10;
+            d = [
+              'M', xL, yBottom,
+              'H', xR,
+              'C', (w - 2), yBottom, (w - 2), yTop, xR, yTop,
+              'H', xL,
+              'C', 2, yTop, 2, yInner, xL, yInner,
+              'H', (w - 14)
+            ].join(' ');
+          }
+          svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+          path.setAttribute('d', d);
+        });
+      }
+
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLanguage(btn.getAttribute('data-lang-btn'));
+        });
+      });
+
+      document.querySelectorAll('[data-weave-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextWeave = btn.getAttribute('data-weave-btn');
+          if (nextWeave === activeWeave) return;
+          activeWeave = nextWeave;
+          renderWeave(true);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        positionWeaveIndicator();
+        updateSilkBolts();
+      });
+      requestAnimationFrame(function () {
+        positionWeaveIndicator();
+        updateSilkBolts();
+      });
+
+      (function initMobileMenuAndPageTop() {
+        var drawer = document.getElementById("mobile-menu-drawer");
+        var openBtn = document.getElementById("mobile-menu-open");
+        var closeBtn = document.getElementById("mobile-menu-close");
+        var pageTopBtn = document.getElementById("page-top-btn");
+
+        function setMenuOpen(isOpen) {
+          if (!drawer || !openBtn) return;
+          drawer.classList.toggle("is-open", isOpen);
+          drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+          openBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          document.body.style.overflow = isOpen ? "hidden" : "";
+        }
+
+        if (openBtn) {
+          openBtn.addEventListener("click", function () { setMenuOpen(true); });
+        }
+        if (closeBtn) {
+          closeBtn.addEventListener("click", function () { setMenuOpen(false); });
+        }
+        if (drawer) {
+          drawer.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () { setMenuOpen(false); });
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && drawer && drawer.classList.contains("is-open")) {
+            setMenuOpen(false);
+          }
+        });
+
+        if (pageTopBtn) {
+          var togglePageTop = function () {
+            pageTopBtn.classList.toggle("is-visible", window.scrollY > 360);
+          };
+          window.addEventListener("scroll", togglePageTop, { passive: true });
+          togglePageTop();
+          pageTopBtn.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      })();
+
+      // Silk-soft mouse wheel inertia & gentle scroll reveal
+      (function () {
+        var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) return;
+
+        var currentY = window.scrollY;
+        var targetY = window.scrollY;
+        var rafId = null;
+        var lastTime = 0;
+        var isDriving = false;
+
+        function getMaxScroll() {
+          return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function step(now) {
+          if (!lastTime) lastTime = now;
+          var dt = Math.min(48, Math.max(8, now - lastTime));
+          lastTime = now;
+          var diff = targetY - currentY;
+          if (Math.abs(diff) < 0.35) {
+            isDriving = true;
+            window.scrollTo({ top: targetY, behavior: "instant" });
+            currentY = targetY;
+            isDriving = false;
+            rafId = null;
+            lastTime = 0;
+            return;
+          }
+          var factor = 1 - Math.exp(-0.0085 * dt);
+          currentY += diff * factor;
+          isDriving = true;
+          window.scrollTo({ top: currentY, behavior: "instant" });
+          isDriving = false;
+          rafId = requestAnimationFrame(step);
+        }
+
+        window.addEventListener("wheel", function (e) {
+          if (e.ctrlKey || e.metaKey) return;
+          if (document.body.style.overflow === "hidden") return;
+          if (e.target && e.target.closest && e.target.closest("textarea, select, [data-native-scroll]")) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+          var delta = e.deltaY;
+          if (e.deltaMode === 1) delta *= 36;
+          else if (e.deltaMode === 2) delta *= window.innerHeight * 0.85;
+
+          e.preventDefault();
+          if (rafId === null) {
+            currentY = window.scrollY;
+            targetY = window.scrollY;
+          }
+          targetY = Math.max(0, Math.min(getMaxScroll(), targetY + delta * 0.95));
+          if (rafId === null) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(step);
+          }
+        }, { passive: false });
+
+        window.addEventListener("scroll", function () {
+          if (!isDriving) {
+            currentY = window.scrollY;
+            targetY = window.scrollY;
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+              lastTime = 0;
+            }
+          }
+        }, { passive: true });
+
+        var revealArmed = false;
+        function armScrollReveal() {
+          if (revealArmed || !("IntersectionObserver" in window)) return;
+          revealArmed = true;
+          var targets = document.querySelectorAll("main > section:not(:first-of-type) > div, main > section:not(:first-of-type) article, main > section:not(:first-of-type) figure, footer > div");
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.06, rootMargin: "0px 0px -5% 0px" });
+
+          targets.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.96) {
+              el.classList.add("silk-scroll-reveal");
+              observer.observe(el);
+            }
+          });
+        }
+
+        window.addEventListener("wheel", armScrollReveal, { once: true, passive: true });
+        window.addEventListener("touchstart", armScrollReveal, { once: true, passive: true });
+        window.addEventListener("keydown", armScrollReveal, { once: true, passive: true });
+      })();
+    })();
+  </script>
+
+
+</body></html>
