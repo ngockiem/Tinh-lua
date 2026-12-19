@@ -113,8 +113,21 @@
   --transition-timing-function-image-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 /* Custom Editorial Scrollbar */
@@ -200,13 +213,7 @@ html {
   background-color: #F3EFEA;
   background-image: linear-gradient(135deg, #F3EFEA 0%, #F6F2EE 50%, #F8F5F1 100%);
   background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-@media (max-width: 1023px) {
-  .silk-page-bg {
-    background-attachment: scroll;
-  }
+  background-attachment: scroll;
 }
 
 .editorial-vertical-mark {
@@ -220,12 +227,22 @@ html {
   align-items: flex-start;
 }
 
-html[lang="ja"] .vertical-title-stack,
+html[lang="ja"] .vertical-title-stack {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  writing-mode: horizontal-tb;
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
 html[lang="zh"] .vertical-title-stack {
-  display: block;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  letter-spacing: 0.08em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  letter-spacing: 0.04em;
 }
 
 html[lang="ja"] .font-display,

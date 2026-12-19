@@ -146,7 +146,7 @@ export function SilkHouseView() {
               </div>
             </div>
 
-            <div className="flex flex-col items-start gap-gutter-md pt-gutter-xs">
+            <div className="min-w-0 flex flex-col items-start gap-gutter-md pt-gutter-xs">
               <h1 className="vertical-title-stack font-display text-display-xl-mobile lg:text-display-xl text-ink-charcoal leading-tight">
                 {copy.heroTitleLines.map((line) => (
                   <span key={line} className="block">
@@ -212,7 +212,7 @@ export function SilkHouseView() {
             <h2 className="font-display text-display-lg-mobile lg:text-display-lg text-ink-charcoal w-full text-balance">
               {copy.roomsTitle}
             </h2>
-            <p className="font-body text-body-lg text-charcoal-soft max-w-prose text-pretty">
+            <p className="font-body text-body-lg text-charcoal-soft w-full text-pretty">
               {copy.roomsSubtitle}
             </p>
           </div>

@@ -22,10 +22,10 @@ export function CraftsmanshipView() {
       <section
         id="cau-chuyen"
         aria-label="Câu chuyện kỹ nghệ Tịnh Lụa"
-        className="w-full pb-section-lg"
+        className="w-full pb-section-sm lg:pb-section-lg"
       >
         {/* Full-Width Tall 2D Illustration Stage */}
-        <div className="relative w-full h-[440px] sm:h-[580px] lg:h-[700px] overflow-hidden bg-linen-off-white border-b border-warm-sand">
+        <div className="relative w-full h-[430px] sm:h-[540px] lg:h-[650px] overflow-hidden bg-linen-off-white border-b border-warm-sand">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide.id}
@@ -47,124 +47,62 @@ export function CraftsmanshipView() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Bottom-Right Minimalist Slide Indicator Bars */}
-          <div
-            className="absolute bottom-gutter-lg right-page-margin-mobile lg:right-page-margin flex items-center gap-gutter-sm z-10"
-            role="group"
-            aria-label="Chapter slides"
-          >
-            {craftsmanshipStorySlides.map((slide, idx) => {
-              const isSelected = idx === activeIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Chương ${slide.id}`}
-                  aria-pressed={isSelected}
-                  className={`cursor-pointer h-1 transition-all duration-300 ${
-                    isSelected
-                      ? "w-6 bg-ink-charcoal"
-                      : "w-3 bg-ink-charcoal/30 hover:bg-ink-charcoal/60"
-                  }`}
-                />
-              );
-            })}
+          {/* Compact 4-Chapter Selector Tabs Inside Slide (Bottom-Right) */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-5 z-20">
+            <div className="max-w-7xl mx-auto px-3 sm:px-page-margin-mobile lg:px-page-margin flex justify-end">
+              <div
+                role="tablist"
+                aria-label="Bốn chương câu chuyện kỹ nghệ"
+                className="pointer-events-auto w-full md:w-auto grid grid-cols-2 md:flex md:flex-row items-stretch gap-px md:gap-0 bg-warm-sand/75 md:bg-unbleached-silk/85 md:backdrop-blur-[4px] border border-warm-sand/90 md:divide-x md:divide-warm-sand/75"
+              >
+                {craftsmanshipStorySlides.map((slide, idx) => {
+                  const active = idx === activeIndex;
+                  const slideCopy = slide.copy[lang];
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveIndex(idx)}
+                      className={`relative text-left px-2.5 py-1.5 md:px-3.5 md:py-2 flex flex-col justify-center gap-0.5 transition-colors duration-200 cursor-pointer ${
+                        active
+                          ? "bg-warm-ivory/95 text-ink-charcoal"
+                          : "bg-unbleached-silk/90 md:bg-transparent text-charcoal-soft/85 hover:bg-warm-ivory/75 hover:text-ink-charcoal"
+                      }`}
+                    >
+                      <span className="font-label text-[9px] sm:text-[10px] leading-tight uppercase tabular-nums tracking-[0.08em] md:tracking-[0.11em] whitespace-nowrap">
+                        {slideCopy.tabPrefix}
+                      </span>
+                      <span className="font-title text-[11.5px] sm:text-[12.5px] md:text-[13.5px] leading-snug whitespace-nowrap">
+                        {slideCopy.tabTitle}
+                      </span>
+                      {active && (
+                        <motion.span
+                          layoutId="story-tab-indicator"
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-ink-charcoal"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Flowing Silk Ribbon + 4 Chapter Tabs + Vertical Title Left of Story Narrative */}
-        <div className="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin pt-gutter-xl flex flex-col gap-gutter-lg">
-          {/* Continuous Soft Silk Ribbon SVG with Active Node Dot */}
-          <div className="hidden sm:block relative w-full h-10" aria-hidden="true">
-            <svg
-              viewBox="0 0 1200 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="none"
-              className="w-full h-full overflow-visible"
-            >
-              <path
-                d="M 40 20 C 190 4, 290 36, 420 20 C 550 4, 650 36, 780 20 C 910 4, 1020 36, 1160 20"
-                stroke="#DCD5CB"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M 40 20 C 190 4, 290 36, 420 20 C 550 4, 650 36, 780 20 C 910 4, 1020 36, 1160 20"
-                stroke="#1E1D1B"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeDasharray="1160"
-                strokeDashoffset={currentSlide.offset}
-                className="silk-ribbon-progress"
-              />
-              <circle
-                cx={currentSlide.dotX}
-                cy={currentSlide.dotY}
-                r="4.5"
-                fill="#1E1D1B"
-                style={{
-                  transition:
-                    "cx 600ms cubic-bezier(0.22, 1, 0.36, 1), cy 600ms cubic-bezier(0.22, 1, 0.36, 1)",
-                }}
-              />
-            </svg>
-          </div>
-
-          {/* 4 Chapter Selectors with Gliding Active Hairline */}
-          <div
-            role="tablist"
-            aria-label="Bốn chương câu chuyện kỹ nghệ"
-            className="relative grid grid-cols-2 lg:grid-cols-4 gap-gutter-md border-b border-warm-sand"
-          >
-            {craftsmanshipStorySlides.map((slide, idx) => {
-              const active = idx === activeIndex;
-              const slideCopy = slide.copy[lang];
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveIndex(idx)}
-                  className="relative group pb-gutter-md text-left flex flex-col gap-gutter-xs transition-opacity duration-link-hover ease-link-hover hover:opacity-75 cursor-pointer"
-                >
-                  <span
-                    className={`font-label text-label-sm uppercase tabular-nums tracking-widest ${
-                      active ? "text-ink-charcoal" : "text-charcoal-soft"
-                    }`}
-                  >
-                    {slide.tabPrefix}
-                  </span>
-                  <span
-                    className={`font-title text-title-lg ${
-                      active ? "text-ink-charcoal" : "text-charcoal-soft"
-                    }`}
-                  >
-                    {slideCopy.tabTitle}
-                  </span>
-                  {active && (
-                    <motion.span
-                      layoutId="story-tab-indicator"
-                      className="absolute bottom-0 left-0 right-0 h-1 bg-ink-charcoal"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Vertical Title + B'Lao Seal on Left + Chapter Narrative on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-stretch pt-gutter-md">
+        {/* Below Slide: Static Section Title on the Left, Switching Chapter Narrative on the Right */}
+        <div className="max-w-7xl mx-auto px-page-margin-mobile lg:px-page-margin pt-gutter-xl lg:pt-gutter-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-stretch">
+            {/* Left: Static Vertical Section Title & B'Lao Chop Seal */}
             <div className="lg:col-span-4 flex items-start justify-between lg:justify-start gap-gutter-xl">
               <div className="flex flex-col items-center gap-gutter-md pt-gutter-xs shrink-0">
                 <div className="w-px h-20 bg-warm-sand" aria-hidden="true" />
                 <div className="flex flex-col items-center gap-gutter-xs text-center">
-                  <span className="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">
+                  <span className="font-label text-label-sm uppercase text-stone-gray tracking-widest">
                     B’LAO
                   </span>
-                  <span className="font-label text-label-sm uppercase text-charcoal-soft tabular-nums">
+                  <span className="font-label text-label-sm uppercase text-stone-gray tabular-nums">
                     850M
                   </span>
                 </div>
@@ -175,8 +113,8 @@ export function CraftsmanshipView() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-start gap-gutter-md pt-gutter-xs">
-                <h1 className="vertical-title-stack font-display text-display-xl-mobile lg:text-display-xl text-ink-charcoal leading-tight">
+              <div className="min-w-0 flex flex-col items-start gap-gutter-md pt-gutter-xs">
+                <h1 className="vertical-title-stack font-display text-display-xl-mobile sm:text-5xl lg:text-display-xl text-ink-charcoal leading-tight">
                   {copy.heroTitleLines.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -184,14 +122,15 @@ export function CraftsmanshipView() {
                   ))}
                 </h1>
                 <div className="pt-gutter-sm border-t border-warm-sand">
-                  <span className="font-label text-label-sm uppercase text-charcoal-soft tracking-widest">
+                  <span className="font-label text-label-sm uppercase text-stone-gray tracking-widest">
                     {copy.heroSubmark}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-8 flex flex-col justify-center gap-gutter-md pt-gutter-xs">
+            {/* Right: Active Chapter Narrative (Transitions when switching slides) */}
+            <div className="lg:col-span-8 flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${currentSlide.id}-${lang}`}
@@ -199,7 +138,7 @@ export function CraftsmanshipView() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.28, ease: "easeOut" }}
-                  className="flex flex-col gap-gutter-md"
+                  className="w-full flex flex-col gap-gutter-md"
                 >
                   <div className="flex items-center gap-gutter-md">
                     <span className="font-label text-label-sm uppercase tracking-widest text-charcoal-soft">

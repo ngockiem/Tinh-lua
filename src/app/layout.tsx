@@ -15,6 +15,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { DemoNotice } from "@/components/DemoNotice";
 import { PageTopButton, SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 const crimsonPro = Crimson_Pro({
   subsets: ["latin", "vietnamese"],
@@ -78,7 +79,7 @@ const DEFAULT_DESCRIPTION =
   "Tịnh Lụa Bảo Lộc (từ năm 1960) — Thủ phủ tơ tằm trên vùng đất đỏ bazan độ cao 850 mét. Dệt lụa không tẩy trắng, giữ trọn keo tơ tự nhiên, ủ trà xanh và nước suối ấm.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tinhlua.nklamweb.com"),
+  metadataBase: new URL("https://tinh-lua.nklamweb.com"),
   title: {
     default: DEFAULT_TITLE,
     template: "%s",
@@ -147,15 +148,17 @@ export default function RootLayout({
     <html lang="vi" className={fontVars}>
       <body className="silk-page-bg text-ink-charcoal font-body antialiased selection:bg-warm-sand/60 selection:text-ink-charcoal">
         <LanguageProvider>
-          <div className="min-h-screen flex flex-col overflow-x-clip">
-            <DemoNotice />
-            <SiteHeader />
-            <main id="top" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
-            <PageTopButton />
-          </div>
+          <SmoothScrollProvider>
+            <div className="min-h-screen flex flex-col overflow-x-clip">
+              <DemoNotice />
+              <SiteHeader />
+              <main id="top" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
+              <PageTopButton />
+            </div>
+          </SmoothScrollProvider>
         </LanguageProvider>
       </body>
     </html>

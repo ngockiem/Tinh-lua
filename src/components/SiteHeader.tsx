@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { ArrowUp, X } from "lucide-react";
 import { commonCopy, LANGUAGES } from "@/data/translations";
 import { useLanguage } from "@/lib/i18n";
@@ -287,6 +288,7 @@ export function SiteHeader() {
 
             <nav
               aria-label="Mobile Primary"
+              data-lenis-prevent
               className="flex-1 flex flex-col justify-center px-page-margin-mobile py-6 overflow-y-auto"
             >
               {NAV_ITEMS.map((item, idx) => {
@@ -379,6 +381,7 @@ export function PageTopButton() {
   const [visible, setVisible] = useState(false);
   const { lang } = useLanguage();
   const copy = commonCopy[lang];
+  const lenis = useLenis();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 360);
@@ -397,7 +400,13 @@ export function PageTopButton() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.25 }}
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            if (lenis) {
+              lenis.scrollTo(0, { duration: 1.0 });
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           aria-label={copy.mobile.pageTop}
           className="fixed bottom-5 right-4 lg:bottom-8 lg:right-8 z-40 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-unbleached-silk/90 backdrop-blur-sm border border-warm-sand text-ink-charcoal inline-flex items-center justify-center shadow-sm hover:border-ink-charcoal hover:bg-unbleached-silk focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ink-charcoal cursor-pointer"
         >

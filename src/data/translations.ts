@@ -2143,10 +2143,10 @@ export interface StorySlideItem {
   offset: number;
   dotX: number;
   dotY: number;
-  tabPrefix: string;
   copy: Record<
     Lang,
     {
+      tabPrefix: string;
       tabTitle: string;
       badge: string;
       title: string;
@@ -2163,9 +2163,9 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
     offset: 870,
     dotX: 145,
     dotY: 14,
-    tabPrefix: "01 · KHỞI NGUYÊN",
     copy: {
       vi: {
+        tabPrefix: "01 · KHỞI NGUYÊN",
         tabTitle: "Nét Riêng Bảo Lộc",
         badge: "CHƯƠNG 01 · NÉT RIÊNG BẢO LỘC",
         title: "Không lâu đời nhất, nhưng mang nét riêng cao nguyên.",
@@ -2173,20 +2173,23 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "Tranh vẽ tay 2D nghệ thuật về làng lụa Bảo Lộc, con tằm và dải lụa mềm",
       },
       en: {
-        tabTitle: "Bảo Lộc Identity",
+        tabPrefix: "01 · ORIGINS",
+        tabTitle: "Bảo Lộc Roots",
         badge: "CHAPTER 01 · BẢO LỘC ROOTS",
         title: "Not the oldest village, yet unmistakably its own.",
         desc: "Born in Bảo Lộc’s younger basalt-soil silk village, Tịnh Lụa follows master weavers with deep reverence for the silkworm and every raw filament.",
         alt: "2D hand-drawn illustration of Bảo Lộc hills, cocoon, and flowing silk ribbon",
       },
       ja: {
-        tabTitle: "バオロクの個性",
+        tabPrefix: "01 · 起源",
+        tabTitle: "保禄の個性",
         badge: "第1章 · バオロクの個性",
         title: "最古ではなくとも、高原ならではの個性がある。",
         desc: "赤土の高原に生まれたバオロク絹の里から、Tịnh Lụaは蚕と生糸への敬意を受け継ぎ歩み始めました。",
         alt: "バオロクの山々と繭、柔らかな絹のリボンを描いた2D手描きイラスト",
       },
       zh: {
+        tabPrefix: "01 · 起源",
         tabTitle: "保禄风骨",
         badge: "第一章 · 保禄风骨",
         title: "虽非最古老，却独具高原风骨。",
@@ -2201,9 +2204,9 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
     offset: 580,
     dotX: 445,
     dotY: 16,
-    tabPrefix: "02 · CHUYỂN MÌNH",
     copy: {
       vi: {
+        tabPrefix: "02 · CHUYỂN MÌNH",
         tabTitle: "Mở Lòng Đổi Mới",
         badge: "CHƯƠNG 02 · CHUYỂN MÌNH ĐỔI MỚI",
         title: "Trân trọng quá khứ nhưng luôn mở lòng đón cái mới.",
@@ -2211,13 +2214,15 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "Tranh vẽ tay 2D các nghệ nhân chuyển mình từ khung cửi cũ sang kỹ thuật kéo sợi và ngâm tơ mới",
       },
       en: {
-        tabTitle: "Open to Renewal",
+        tabPrefix: "02 · RENEWAL",
+        tabTitle: "Open Innovation",
         badge: "CHAPTER 02 · OPEN INNOVATION",
         title: "Revering the past without closing the door to tomorrow.",
         desc: "Facing historic silk towns and global imports, Tịnh Lụa returned to traditional weaving roots while embracing thoughtful innovation.",
         alt: "2D hand-drawn illustration of artisans transitioning from traditional looms to refined reeling and steeping",
       },
       ja: {
+        tabPrefix: "02 · 転換",
         tabTitle: "革新への開眼",
         badge: "第2章 · 革新への転換",
         title: "過去を敬いながら、決して保守にはとどまらない。",
@@ -2225,6 +2230,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "伝統的な織機から新しい繰糸・精練技法へと移行する職人の2D手描きイラスト",
       },
       zh: {
+        tabPrefix: "02 · 蜕变",
         tabTitle: "开放革新",
         badge: "第二章 · 开放革新",
         title: "珍视过往，却从不墨守成规。",
@@ -2239,9 +2245,9 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
     offset: 290,
     dotX: 755,
     dotY: 16,
-    tabPrefix: "03 · GIAO THOA",
     copy: {
       vi: {
+        tabPrefix: "03 · GIAO THOA",
         tabTitle: "Đông Tây Hội Tụ",
         badge: "CHƯƠNG 03 · GIAO THOA ĐÔNG TÂY",
         title: "Công nghệ phương Tây, bí quyết Á Đông & suối ấm – trà xanh.",
@@ -2249,6 +2255,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "Tranh vẽ tay 2D giao thoa giữa làng lụa Việt – Nhật – Trung, máy dệt hiện đại và quy trình ủ trà, nước suối ấm",
       },
       en: {
+        tabPrefix: "03 · SYNTHESIS",
         tabTitle: "East Meets West",
         badge: "CHAPTER 03 · EAST–WEST ALCHEMY",
         title: "Western looms, East Asian cocoon craft, spring water & tea.",
@@ -2256,6 +2263,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "2D hand-drawn illustration blending Vietnamese, Japanese, and Chinese silk craft with modern looms, tea steeping, and spring water",
       },
       ja: {
+        tabPrefix: "03 · 融合",
         tabTitle: "東西の融合",
         badge: "第3章 · 東西の融合",
         title: "西洋の織機、東洋の繭技、そして湧き水と緑茶。",
@@ -2263,6 +2271,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "ベトナム・日本・中国の絹技と近代織機、緑茶・湧き水仕上げが融合する2D手描きイラスト",
       },
       zh: {
+        tabPrefix: "03 · 交融",
         tabTitle: "东西合璧",
         badge: "第三章 · 东西交融",
         title: "西方织机、东方治茧古法与温泉绿茶工艺。",
@@ -2277,9 +2286,9 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
     offset: 0,
     dotX: 1060,
     dotY: 14,
-    tabPrefix: "04 · VƯƠN XA",
     copy: {
       vi: {
+        tabPrefix: "04 · VƯƠN XA",
         tabTitle: "Chinh Phục Thế Giới",
         badge: "CHƯƠNG 04 · CHINH PHỤC THẾ GIỚI",
         title: "Chinh phục cả những quốc gia có truyền thống lụa lâu đời.",
@@ -2287,6 +2296,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "Tranh vẽ tay 2D dải lụa mềm kết nối khách hàng tại bốn thị trường Việt Nam, Mỹ, Nhật Bản và Trung Quốc",
       },
       en: {
+        tabPrefix: "04 · HORIZON",
         tabTitle: "Global Reach",
         badge: "CHAPTER 04 · GLOBAL ADMIRATION",
         title: "Winning over countries with centuries-old silk traditions.",
@@ -2294,6 +2304,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "2D hand-drawn illustration of a flowing silk ribbon connecting guests across Vietnam, the United States, Japan, and China",
       },
       ja: {
+        tabPrefix: "04 · 飛躍",
         tabTitle: "世界への飛躍",
         badge: "第4章 · 世界への飛躍",
         title: "長い絹の歴史を持つ国々の顧客をも魅了する品質へ。",
@@ -2301,6 +2312,7 @@ export const craftsmanshipStorySlides: StorySlideItem[] = [
         alt: "ベトナム・アメリカ・日本・中国の4市場の顧客を結ぶ絹のリボンを描いた2D手描きイラスト",
       },
       zh: {
+        tabPrefix: "04 · 远航",
         tabTitle: "走向世界",
         badge: "第四章 · 誉满世界",
         title: "赢得本土与古老丝绸强国客户的信赖。",

@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
+    "build:gh-pages": "GITHUB_PAGES=true next build",
     "start": "next start -p 3000",
     "lint": "eslint ."
   },
   "dependencies": {
+    "lenis": "^1.3.32",
     "lucide-react": "^0.511.0",
     "motion": "^12.12.1",
     "next": "^15.3.2",

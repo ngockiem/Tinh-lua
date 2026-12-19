@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
 import { lookbookCopy, lookbookHeroSlides } from "@/data/translations";
 import { useLanguage } from "@/lib/i18n";
@@ -15,6 +16,7 @@ type PieceId = "suong-mai" | "tram" | "lang";
 export function LookbookView() {
   const { lang } = useLanguage();
   const copy = lookbookCopy[lang];
+  const lenis = useLenis();
   const [activeSlide, setActiveSlide] = useState(0);
   const [drawerPiece, setDrawerPiece] = useState<PieceId | null>(null);
 
@@ -98,9 +100,13 @@ export function LookbookView() {
                 <SilkActionButton
                   variant="cta"
                   onClick={() => {
-                    document
-                      .getElementById("collection")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                    const target = document.getElementById("collection");
+                    if (!target) return;
+                    if (lenis) {
+                      lenis.scrollTo(target, { offset: -84, duration: 1.0 });
+                    } else {
+                      target.scrollIntoView({ behavior: "smooth" });
+                    }
                   }}
                   className="text-warm-ivory font-label text-label-lg uppercase transition-opacity duration-link-hover ease-link-hover hover:opacity-85 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-warm-ivory"
                 >
@@ -306,8 +312,8 @@ export function LookbookView() {
                 {copy.interludeEyebrow}
               </span>
             </div>
-            <div className="lg:col-span-7">
-              <p className="font-headline text-headline-md text-ink-charcoal text-pretty">
+            <div className="lg:col-span-9">
+              <p className="font-headline text-headline-md text-ink-charcoal w-full text-pretty">
                 {copy.interludeQuote}
               </p>
             </div>
@@ -391,6 +397,7 @@ export function LookbookView() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+              data-lenis-prevent
               className="relative z-10 w-full max-w-lg bg-unbleached-silk text-ink-charcoal min-h-screen p-gutter-xl lg:p-gutter-2xl flex flex-col justify-between border-l border-warm-sand overflow-y-auto"
             >
               <div className="flex flex-col gap-gutter-xl">

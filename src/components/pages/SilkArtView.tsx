@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { silkArtCopy } from "@/data/translations";
 import { useLanguage } from "@/lib/i18n";
 import { SilkImage } from "@/components/SilkImage";
@@ -13,6 +14,7 @@ type WeaveWeightId = "18" | "22" | "24";
 export function SilkArtView() {
   const { lang } = useLanguage();
   const copy = silkArtCopy[lang];
+  const lenis = useLenis();
   const [selectedWeave, setSelectedWeave] = useState<WeaveWeightId>("18");
   const activeSpecimen = copy.weavesData[selectedWeave];
 
@@ -161,7 +163,13 @@ export function SilkArtView() {
           <SilkActionButton
             variant="outline"
             onClick={() => {
-              document.getElementById("philosophy")?.scrollIntoView({ behavior: "smooth" });
+              const target = document.getElementById("philosophy");
+              if (!target) return;
+              if (lenis) {
+                lenis.scrollTo(target, { offset: -84, duration: 1.0 });
+              } else {
+                target.scrollIntoView({ behavior: "smooth" });
+              }
             }}
             className="mt-gutter-xs font-label text-label-lg uppercase text-warm-ivory rounded-none"
           >
