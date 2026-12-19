@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-unbleached-silk: #F3EFEA;
+  --color-linen-off-white: #EAE5DF;
+  --color-ink-charcoal: #23211F;
+  --color-stone-gray: #6E6A65;
+  --color-warm-sand: #D8D1C7;
+  --color-warm-ivory: #F8F5F1;
+  --color-charcoal-soft: #494642;
+  --color-light-primary: #23211F;
+  --color-light-on-primary: #F3EFEA;
+  --color-light-secondary: #6E6A65;
+  --color-light-on-secondary: #F8F5F1;
+  --color-light-surface: #F3EFEA;
+  --color-light-on-surface: #23211F;
+  --color-light-surface-variant: #EAE5DF;
+  --color-light-on-surface-variant: #494642;
+  --color-light-outline: #D8D1C7;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-gutter-2xl: 48px;
+  --spacing-section-sm: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-section-xl: 128px;
+  --spacing-page-margin: 64px;
+  --spacing-page-margin-mobile: 24px;
+
+  /* Typography Families */
+  --font-display: var(--font-crimson-pro), serif;
+  --font-headline: var(--font-crimson-pro), serif;
+  --font-title: var(--font-crimson-pro), serif;
+  --font-body: var(--font-crimson-pro), serif;
+  --font-label: var(--font-lato), sans-serif;
+  --font-mono: var(--font-spline-sans-mono), monospace;
+
+  /* Typography Scale */
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 72px;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-xl--font-weight: 400;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 38px;
+  --text-display-xl-mobile--letter-spacing: -0.01em;
+  --text-display-xl-mobile--font-weight: 400;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.015em;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.01em;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.005em;
+  --text-headline-lg-mobile--font-weight: 400;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: 0em;
+  --text-headline-md--font-weight: 400;
+
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 30px;
+  --text-title-lg--letter-spacing: 0.01em;
+  --text-title-lg--font-weight: 400;
+
+  --text-body-lg: 19px;
+  --text-body-lg--line-height: 32px;
+  --text-body-lg--letter-spacing: 0.01em;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0.02em;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.14em;
+  --text-label-lg--font-weight: 400;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.18em;
+  --text-label-sm--font-weight: 400;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.08em;
+  --text-mono-sm--font-weight: 400;
+
+  /* Transitions */
+  --transition-duration-link-hover: 300ms;
+  --transition-duration-image-settle: 500ms;
+  --transition-timing-function-link-hover: ease-out;
+  --transition-timing-function-image-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EFEA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D1C7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6E6A65;
+}
+
+/* Demo Notice Bar (NK làm web) */
+.demo-notice {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-family: var(--font-be-vietnam-pro), sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  position: relative;
+  z-index: 45;
+}
+
+.demo-notice-inner {
+  width: 92%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 9px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  text-align: center;
+}
+
+.demo-notice-logo {
+  width: 42px;
+  height: auto;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+
+.demo-notice strong {
+  font-weight: 700;
+}
+
+.demo-notice a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-notice a:hover {
+  opacity: 0.88;
+}
+
+@media (max-width: 480px) {
+  .demo-notice-inner {
+    padding: 8px 4px;
+    font-size: 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    text-align: left;
+  }
+
+  .demo-notice-logo {
+    width: 30px;
+  }
+}
+
+/* Background & Typography Language Overrides */
+.silk-page-bg {
+  background-color: #F3EFEA;
+  background-image: linear-gradient(135deg, #F3EFEA 0%, #F6F2EE 50%, #F8F5F1 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 1023px) {
+  .silk-page-bg {
+    background-attachment: scroll;
+  }
+}
+
+.editorial-vertical-mark {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.vertical-title-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+html[lang="ja"] .vertical-title-stack,
+html[lang="zh"] .vertical-title-stack {
+  display: block;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.08em;
+}
+
+html[lang="ja"] .font-display,
+html[lang="ja"] .font-headline,
+html[lang="ja"] .font-title,
+html[lang="ja"] .font-body {
+  font-family: var(--font-crimson-pro), var(--font-noto-serif-jp), serif;
+}
+
+html[lang="ja"] .font-label {
+  font-family: var(--font-lato), var(--font-noto-sans-jp), sans-serif;
+}
+
+html[lang="zh"] .font-display,
+html[lang="zh"] .font-headline,
+html[lang="zh"] .font-title,
+html[lang="zh"] .font-body {
+  font-family: var(--font-crimson-pro), var(--font-noto-serif-sc), serif;
+}
+
+html[lang="zh"] .font-label {
+  font-family: var(--font-lato), var(--font-noto-sans-sc), sans-serif;
+}
+
+/* Silk Bolt Interactive Frames */
+.silk-nav-link,
+.silk-cta-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px 11px 18px;
+}
+
+.silk-cta-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.55;
+  transition: opacity 220ms ease;
+}
+
+.silk-cta-link:hover::after,
+.silk-cta-link:focus-visible::after {
+  opacity: 0;
+}
+
+.silk-nav-bolt-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.silk-nav-bolt-frame path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1), opacity 220ms ease;
+}
+
+.silk-nav-link:hover .silk-nav-bolt-frame path,
+.silk-nav-link:focus-visible .silk-nav-bolt-frame path,
+.silk-nav-link[aria-current="page"] .silk-nav-bolt-frame path,
+.silk-nav-link.is-active .silk-nav-bolt-frame path,
+.silk-cta-link:hover .silk-nav-bolt-frame path,
+.silk-cta-link:focus-visible .silk-nav-bolt-frame path,
+.silk-btn-outline:hover .silk-nav-bolt-frame path,
+.silk-btn-outline:focus-visible .silk-nav-bolt-frame path {
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+  transition: stroke-dashoffset 780ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.silk-btn-solid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px 15px 28px;
+  border-radius: 9999px;
+  background-color: transparent !important;
+  color: #FBF9F6;
+  transition: color 260ms ease 420ms;
+}
+
+.silk-btn-solid > span {
+  position: relative;
+  z-index: 1;
+}
+
+.silk-btn-solid::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 9999px;
+  background-color: #262420;
+  z-index: 0;
+  transform-origin: center bottom;
+  transform: scaleY(1);
+  opacity: 1;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 380ms,
+    opacity 120ms ease 380ms;
+}
+
+.silk-btn-solid .silk-nav-bolt-frame path {
+  transition:
+    stroke-dashoffset 420ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    opacity 140ms ease 340ms;
+}
+
+.silk-btn-solid:hover,
+.silk-btn-solid:focus-visible {
+  color: #262420;
+  transition: color 260ms ease 120ms;
+}
+
+.silk-btn-solid:hover::before,
+.silk-btn-solid:focus-visible::before {
+  transform: scaleY(0.035);
+  opacity: 0;
+  transition:
+    transform 280ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+    opacity 120ms ease 230ms;
+}
+
+.silk-btn-solid:hover .silk-nav-bolt-frame path,
+.silk-btn-solid:focus-visible .silk-nav-bolt-frame path {
+  stroke-dashoffset: 0;
+  opacity: 0.9;
+  transition:
+    stroke-dashoffset 720ms cubic-bezier(0.22, 1, 0.36, 1) 210ms,
+    opacity 140ms ease 200ms;
+}
+
+.silk-btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px 15px 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 249, 246, 0.72);
+  transition: border-color 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+}
+
+.silk-btn-outline:hover,
+.silk-btn-outline:focus-visible {
+  border-color: transparent;
+}
+
+/* Flowing Header & Hero Ribbon Wave Animations */
+@keyframes silkHeaderDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes silkHeaderDriftReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.silk-header-track-1 {
+  animation: silkHeaderDrift 20s linear infinite;
+  will-change: transform;
+}
+
+.silk-header-track-2 {
+  animation: silkHeaderDrift 14s linear infinite;
+  will-change: transform;
+}
+
+.silk-header-track-3 {
+  animation: silkHeaderDriftReverse 24s linear infinite;
+  will-change: transform;
+}
+
+.hero-wave-track-front {
+  animation: silkHeaderDrift 16s linear infinite;
+  will-change: transform;
+}
+
+.hero-wave-track-back {
+  animation: silkHeaderDrift 11s linear infinite;
+  will-change: transform;
+}
+
+@keyframes heroZoomOut {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.hero-slide-zoom {
+  animation: heroZoomOut 6.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Fixed Background Showcase Band (Silk Art) */
+.smooth-fixed-band {
+  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media (max-width: 1023px) {
+  .smooth-fixed-band {
+    background-attachment: scroll;
+  }
+}
+
+.silk-ribbon-progress {
+  transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .silk-header-track-1,
+  .silk-header-track-2,
+  .silk-header-track-3,
+  .hero-wave-track-front,
+  .hero-wave-track-back,
+  .hero-slide-zoom {
+    animation: none !important;
+  }
+}
